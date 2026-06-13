@@ -1,20 +1,21 @@
 import axios from 'axios';
-import { useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from "../components/Header";
 import "./HomePage.css";
+import { formatMoney } from '../utils/money'
 
-export function HomePage({cart}) {
+export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
 
-  useEffect (()=>{
+  useEffect(() => {
     axios.get('/api/products')
-      .then((response)=>{
-      setProducts(response.data);
-    });
+      .then((response) => {
+        setProducts(response.data);
+      });
 
-    
-  },[]);
-  
+
+  }, []);
+
 
   return (
     <>
@@ -24,7 +25,7 @@ export function HomePage({cart}) {
         <div className="products-grid">
           {products.map((product) => {
             return (
-              <div key={product.id}  className="product-container">
+              <div key={product.id} className="product-container">
                 <div className="product-image-container">
                   <img
                     className="product-image"
@@ -33,7 +34,7 @@ export function HomePage({cart}) {
                 </div>
 
                 <div className="product-name limit-text-to-2-lines">
-                    {product.name}
+                  {product.name}
                 </div>
 
                 <div className="product-rating-container">
@@ -47,7 +48,7 @@ export function HomePage({cart}) {
                 </div>
 
                 <div className="product-price">
-                    ${(product.priceCents/100).toFixed(2)}
+                  {formatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
@@ -78,7 +79,7 @@ export function HomePage({cart}) {
               </div>
             );
           })}
-          
+
         </div>
       </div>
     </>
