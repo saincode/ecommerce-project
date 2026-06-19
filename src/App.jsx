@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Routes, Route } from 'react-router';
 import { useState, useEffect } from 'react';
+import { LandingPage } from './pages/LandingPage';
 import { HomePage } from './pages/home/HomePage';
 import { CheckoutPage } from './pages/checkout/CheckoutPage';
 import { OrdersPage } from './pages/orders/OrdersPage';
@@ -20,11 +21,16 @@ function App() {
 
   return (
     <Routes>
-      <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
+      {/* Landing page is the new entry point */}
+      <Route index element={<LandingPage cart={cart} />} />
+
+      {/* /shop shows the full product grid (previously at /) */}
+      <Route path="shop" element={<HomePage cart={cart} loadCart={loadCart} />} />
+
       <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart} />} />
       <Route path="orders" element={<OrdersPage cart={cart} />} />
     </Routes>
   )
 }
 
-export default App
+export default App

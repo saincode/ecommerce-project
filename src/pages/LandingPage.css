@@ -1,0 +1,12 @@
+/* ── Landing Page wrapper ───────────────────────── */
+
+/* Smooth scroll for in-page anchor links */
+.landing-page {
+  scroll-behavior: smooth;
+}
+
+/* All sections below the fixed navbar need
+   enough top padding to not hide under it */
+.landing-page main > section:first-child {
+  padding-top: 0; /* Hero handles its own padding */
+}

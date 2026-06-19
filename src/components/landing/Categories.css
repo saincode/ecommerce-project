@@ -1,0 +1,91 @@
+/* ── Categories Section ─────────────────────────── */
+.categories {
+  padding: 96px 24px;
+  background: white;
+}
+
+.categories-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Categories Grid ────────────────────────────── */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+/* ── Category Card ──────────────────────────────── */
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: #1e293b;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+.category-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.category-card:hover .category-icon-wrap {
+  transform: scale(1.12);
+}
+
+.category-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.category-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: #374151;
+  line-height: 1.3;
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 640px) {
+  .categories {
+    padding: 64px 16px;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .category-card {
+    padding: 20px 10px;
+  }
+
+  .category-icon-wrap {
+    width: 52px;
+    height: 52px;
+  }
+
+  .category-icon {
+    font-size: 24px;
+  }
+}
