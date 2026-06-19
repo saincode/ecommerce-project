@@ -9,7 +9,7 @@ export function CheckoutPage({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
-  
+
 
   useEffect(() => {
     const fetchCheckoutData = async () => {
