@@ -155,3 +155,12 @@
   height: 34px;
   margin-top: 1px;
 }
+
+.home-page .products-grid-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  font-size: 18px;
+  color: rgb(120, 120, 120);
+}

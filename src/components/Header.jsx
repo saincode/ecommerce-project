@@ -1,12 +1,31 @@
-import {Link} from 'react-router';
+import { useState } from 'react';
+import {Link, useNavigate} from 'react-router';
 import './header.css';
 
-export function Header({cart}){
+export function Header({ cart, searchQuery, setSearchQuery }) {
+    const [inputValue, setInputValue] = useState(searchQuery ?? '');
+    const navigate = useNavigate();
+
     let totalQuantity = 0;
 
-    cart.forEach((cartItem)=>{
+    cart.forEach((cartItem) => {
         totalQuantity += cartItem.quantity;
-    })
+    });
+
+    const handleSearch = () => {
+        if (setSearchQuery) {
+            setSearchQuery(inputValue);
+        } else {
+            // If header is used outside shop page, navigate to shop with query
+            navigate(`/shop?search=${encodeURIComponent(inputValue)}`);
+        }
+    };
+
+    const handleKeyDown = (e) => {
+        if (e.key === 'Enter') {
+            handleSearch();
+        }
+    };
     return(
         <div className="header">
             <div className="left-section">
@@ -19,9 +38,16 @@ export function Header({cart}){
             </div>
 
             <div className="middle-section">
-                <input className="search-bar" type="text" placeholder="Search" />
+                <input
+                    className="search-bar"
+                    type="text"
+                    placeholder="Search"
+                    value={inputValue}
+                    onChange={(e) => setInputValue(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                />
 
-                <button className="search-button">
+                <button className="search-button" onClick={handleSearch}>
                 <img className="search-icon" src="images/icons/search-icon.png" />
                 </button>
             </div>
