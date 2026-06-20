@@ -2,6 +2,19 @@
   margin-top: 108px;
 }
 
+/* Makes the image+name area a clean, unstyled link */
+.home-page .product-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.home-page .product-card-link:hover .product-image {
+  opacity: 0.88;
+  transition: opacity 0.2s;
+}
+
+
 .home-page .products-grid {
   display: grid;
 

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import {useState} from 'react';
+import { Link } from 'react-router';
 import { formatMoney } from '../../utils/money';
 
 export function Product({product, loadCart}){
@@ -19,17 +20,19 @@ export function Product({product, loadCart}){
               
     return(
         <div className="product-container">
-            <div className="product-image-container">
-              <img
-                className="product-image"
-                data-testid="product-image"
-                src={product.image}
-              />
-            </div>
+            <Link to={`/product/${product.id}`} className="product-card-link">
+              <div className="product-image-container">
+                <img
+                  className="product-image"
+                  data-testid="product-image"
+                  src={product.image}
+                />
+              </div>
 
-            <div className="product-name limit-text-to-2-lines">
-              {product.name}
-            </div>
+              <div className="product-name limit-text-to-2-lines">
+                {product.name}
+              </div>
+            </Link>
 
             <div className="product-rating-container">
               <img
@@ -75,4 +78,4 @@ export function Product({product, loadCart}){
             </button>
           </div>
     );
-}
+}
