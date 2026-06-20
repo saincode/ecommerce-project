@@ -47,7 +47,7 @@ export function Header({ cart, searchQuery, setSearchQuery }) {
                 <input
                     className="search-bar"
                     type="text"
-                    placeholder="Search"
+                    placeholder="Search products or describe what you want..."
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={handleKeyDown}

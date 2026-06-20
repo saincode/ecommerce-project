@@ -1,0 +1,99 @@
+/* ── Goal Search Bar ─────────────────────────────────────────────────────
+   Matches the existing shop-page green theme (rgb(8,79,45))
+   ─────────────────────────────────────────────────────────────────────── */
+
+.gsb-wrap {
+  padding: 10px 20px;
+  background: rgba(8, 79, 45, 0.03);
+  border-bottom: 1px solid rgba(8, 79, 45, 0.08);
+  transition: background 0.25s;
+}
+
+.gsb-wrap.gsb-active {
+  background: rgba(8, 79, 45, 0.06);
+}
+
+/* ── Idle hint row ─────────────────────────────────────────────────────── */
+.gsb-hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gsb-hint-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgb(8, 79, 45);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gsb-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gsb-example-chip {
+  display: inline-block;
+  font-size: 12px;
+  color: #555;
+  background: #fff;
+  border: 1px dashed rgba(8, 79, 45, 0.35);
+  border-radius: 999px;
+  padding: 3px 11px;
+  cursor: default;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.gsb-example-chip:hover {
+  border-color: rgb(8, 79, 45);
+  color: rgb(8, 79, 45);
+}
+
+/* ── Active result label row ───────────────────────────────────────────── */
+.gsb-result-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.gsb-showing {
+  color: #666;
+  font-weight: 500;
+}
+
+.gsb-query-text {
+  font-weight: 700;
+  color: #111;
+}
+
+/* ── NLP smart-search badge ────────────────────────────────────────────── */
+.gsb-nlp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgb(8, 79, 45);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.gsb-resolved {
+  font-weight: 400;
+  opacity: 0.88;
+}
+
+.gsb-resolved em {
+  font-style: normal;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}

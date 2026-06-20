@@ -1,5 +1,5 @@
 .home-page {
-  margin-top: 108px;
+  margin-top: 108px; /* header(60) + category-bar(48) */
 }
 
 /* Makes the image+name area a clean, unstyled link */
@@ -14,6 +14,11 @@
   transition: opacity 0.2s;
 }
 
+/* GoalSearchBar strip spans full width above the product grid */
+.home-page .gsb-wrap {
+  grid-column: 1 / -1;   /* span all grid columns */
+  margin: -1px -0px 0;   /* flush with home-page edges */
+}
 
 .home-page .products-grid {
   display: grid;
