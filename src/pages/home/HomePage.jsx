@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { Header } from "../../components/Header";
+import { CategoryBar } from '../../components/CategoryBar';
 import "./HomePage.css";
 import { ProductsGrid } from './ProductsGrid';
 
@@ -21,6 +22,7 @@ export function HomePage({ cart, loadCart }) {
   return (
     <>
       <Header cart={cart} searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      <CategoryBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
       <div className="home-page">
         <ProductsGrid products={products} loadCart={loadCart} />
@@ -28,3 +30,4 @@ export function HomePage({ cart, loadCart }) {
     </>
   );
 }
+
