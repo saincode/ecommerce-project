@@ -2,6 +2,7 @@ import { it, expect,describe, vi, beforeEach } from 'vitest';
 import {render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axios from 'axios';
+import { MemoryRouter } from 'react-router';
 import { Product } from './Product';
 
 vi.mock('axios');
@@ -29,7 +30,11 @@ describe('Product component',() =>{
             it ('displays the product details correctly', ()=>{
                
 
-        render(<Product product={product} loadCart={loadCart}/>);
+        render(
+            <MemoryRouter>
+                <Product product={product} loadCart={loadCart}/>
+            </MemoryRouter>
+        );
 
         expect(
             screen.getByText('Black and Gray Athletic Cotton Socks - 6 Pairs')
@@ -55,7 +60,11 @@ describe('Product component',() =>{
     it('adds a product to the cart ', async ()=>{
           
 
-        render(<Product product={product} loadCart={loadCart}/>);
+        render(
+            <MemoryRouter>
+                <Product product={product} loadCart={loadCart}/>
+            </MemoryRouter>
+        );
 
         const user = userEvent.setup();
         const addToCartButton = screen.getByTestId('add-to-cart-button')

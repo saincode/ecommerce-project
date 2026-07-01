@@ -1,7 +1,7 @@
 /* ── Why Choose Us Section ──────────────────────── */
 .why {
   padding: 96px 24px;
-  background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(160deg, rgb(4, 40, 23) 0%, rgb(8, 79, 45) 100%);
 }
 
 .why-container {
@@ -11,9 +11,9 @@
 
 /* Override section-header text color for dark background */
 .why .section-tag {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(186, 255, 190, 0.08);
+  color: rgb(186, 255, 190);
+  border: 1px solid rgba(186, 255, 190, 0.2);
 }
 
 .why .section-title {
@@ -21,7 +21,7 @@
 }
 
 .why .section-subtitle {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 /* ── Feature Cards Grid ─────────────────────────── */
@@ -33,17 +33,18 @@
 
 /* ── Feature Card ───────────────────────────────── */
 .why-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 36px 28px;
-  transition: transform 0.25s, background 0.25s;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
   backdrop-filter: blur(4px);
 }
 
 .why-card:hover {
   transform: translateY(-6px);
-  background: rgba(255, 255, 255, 0.09);
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(186, 255, 190, 0.25);
 }
 
 .why-icon-wrap {
@@ -54,6 +55,8 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
+  background: rgba(186, 255, 190, 0.1);
+  border: 1.5px solid rgba(186, 255, 190, 0.25);
 }
 
 .why-icon {
@@ -64,12 +67,18 @@
 .why-title {
   font-size: 20px;
   font-weight: 700;
+  color: white;
   margin: 0 0 12px;
+  transition: color 0.2s ease;
+}
+
+.why-card:hover .why-title {
+  color: rgb(186, 255, 190);
 }
 
 .why-description {
   font-size: 15px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.7);
   line-height: 1.7;
 }
 

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { useEffect, useState, useCallback } from 'react';
+import { useSearchParams } from 'react-router';
 import { Header } from "../../components/Header";
 import { CategoryBar } from '../../components/CategoryBar';
 import { GoalSearchBar } from '../../components/GoalSearchBar';
@@ -9,14 +10,34 @@ import "./HomePage.css";
 import { ProductsGrid } from './ProductsGrid';
 
 export function HomePage({ cart, loadCart }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialQuery = searchParams.get('search') || '';
+
   const [products, setProducts] = useState([]);
 
   // Raw query typed by the user (bound to Header search bar)
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
 
   // NLP analysis results — updated whenever searchQuery changes
   const [searchMode,      setSearchMode]      = useState('exact'); // 'exact' | 'nlp'
   const [resolvedKeyword, setResolvedKeyword] = useState('');      // keyword sent to backend
+
+  const handleSearchChange = (query) => {
+    setSearchQuery(query);
+    if (query) {
+      setSearchParams({ search: query });
+    } else {
+      setSearchParams({});
+    }
+  };
+
+  // Sync state if URL changes externally (e.g. browser back button)
+  useEffect(() => {
+    const query = searchParams.get('search') || '';
+    if (query !== searchQuery) {
+      setSearchQuery(query);
+    }
+  }, [searchParams]);
 
   const fetchProducts = useCallback(async (query) => {
     try {
@@ -46,8 +67,8 @@ export function HomePage({ cart, loadCart }) {
 
   return (
     <>
-      <Header cart={cart} searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-      <CategoryBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      <Header cart={cart} searchQuery={searchQuery} setSearchQuery={handleSearchChange} />
+      <CategoryBar searchQuery={searchQuery} setSearchQuery={handleSearchChange} />
 
       <div className="home-page">
         {/* NLP hint strip — shows examples when idle, result label when active */}

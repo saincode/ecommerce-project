@@ -54,7 +54,7 @@ export function FeaturedProducts() {
         {!loading && !error && (
           <div className="featured-grid">
             {products.map((product) => (
-              <Link to="/shop" key={product.id} className="product-card">
+              <Link to={`/product/${product.id}`} key={product.id} className="product-card">
                 <div className="product-img-wrap">
                   <img
                     src={product.image}
