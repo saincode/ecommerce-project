@@ -38,25 +38,17 @@
   border: 1px solid white;
 }
 
-.header .logo {
-  height: 26px;
-  margin-top: 1px;
+.header .header-logo-text {
+  font-size: 19px;
+  font-weight: 400;
+  color: white;
+  letter-spacing: -0.3px;
+  text-decoration: none;
 }
 
-.header .mobile-logo {
-  display: none;
-}
-
-@media (max-width: 675px) {
-  .header .logo {
-    display: none;
-  }
-
-  .header .mobile-logo {
-    display: block;
-    height: 26px;
-    margin-top: 1px;
-  }
+.header .header-logo-text strong {
+  font-weight: 800;
+  color: rgb(186, 255, 190);
 }
 
 .header .middle-section {

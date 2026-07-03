@@ -21,8 +21,8 @@ export function Hero() {
           </p>
 
           <div className="hero-actions">
-            <Link to="/shop" className="hero-btn-primary">
-              Shop Now →
+            <Link to="/signup" className="hero-btn-primary">
+              Get Started →
             </Link>
             <Link to="/orders" className="hero-btn-secondary">
               Track Order

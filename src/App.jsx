@@ -6,6 +6,8 @@ import { HomePage } from './pages/home/HomePage';
 import { CheckoutPage } from './pages/checkout/CheckoutPage';
 import { OrdersPage } from './pages/orders/OrdersPage';
 import { ProductDetailPage } from './pages/product/ProductDetailPage';
+import { LoginPage } from './pages/login/LoginPage';
+import { SignupPage } from './pages/login/SignupPage';
 import './App.css'
 
 function App() {
@@ -31,6 +33,10 @@ function App() {
       <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart} />} />
       <Route path="orders" element={<OrdersPage cart={cart} />} />
       <Route path="product/:productId" element={<ProductDetailPage cart={cart} loadCart={loadCart} />} />
+
+      {/* Auth routes */}
+      <Route path="login" element={<LoginPage />} />
+      <Route path="signup" element={<SignupPage />} />
     </Routes>
   )
 }
