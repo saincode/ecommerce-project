@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://ecommerce-project-1-a3ep.onrender.com/api/:path*"
+    },
+    {
+      "source": "/images/:path*",
+      "destination": "https://ecommerce-project-1-a3ep.onrender.com/images/:path*"
+    }
+  ]
+}
