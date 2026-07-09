@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import {Link, useNavigate} from 'react-router';
-import './header.css';
+import './Header.css';
 
 export function Header({ cart, searchQuery, setSearchQuery }) {
     const [inputValue, setInputValue] = useState(searchQuery ?? '');
